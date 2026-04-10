@@ -38,6 +38,5 @@ PRODUCT_COPY_FILES += \
 
 # RRO Overlays
 PRODUCT_PACKAGES += \
-    MiuiCameraAliothOverlay
-
+    MiuiCameraOverlay
 
