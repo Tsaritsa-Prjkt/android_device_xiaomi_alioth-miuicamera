@@ -1,0 +1,42 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Camera port maintenance <camera-port@example.invalid>
+Date: Sat, 5 Dec 2026 13:40:00 +0700
+Subject: [PATCH] MiuiCamera: bypass EIS for alioth front normal video
+
+In normal video (0xa2), the front SelfieEIS pipeline repeatedly fails to
+allocate its first IPE output buffer. Make the shared EIS decision false
+for that mode and a front-facing camera before choosing the operating
+mode and configuring stabilization. Use the existing camera-facing check.
+
+---
+diff --git a/smali/com/android/camera/module/video/UserRecordSetting.smali b/smali/com/android/camera/module/video/UserRecordSetting.smali
+--- a/smali/com/android/camera/module/video/UserRecordSetting.smali
++++ b/smali/com/android/camera/module/video/UserRecordSetting.smali
+@@ -901,6 +901,25 @@
+ .method public isEisOn(IIZ)Z
+     .locals 6
+ 
++    const/16 v0, 0xa2
++
++    if-ne p1, v0, :alioth_stock_eis
++
++    invoke-static {}, Lcom/android/camera/module/loader/camera2/Camera2DataContainer;->getInstance()Lcom/android/camera/module/loader/camera2/Camera2DataContainer;
++
++    move-result-object v0
++
++    invoke-virtual {v0, p2}, Lcom/android/camera/module/loader/camera2/Camera2DataContainer;->isFrontCameraId(I)Z
++
++    move-result v0
++
++    if-eqz v0, :alioth_stock_eis
++
++    const/4 v0, 0x0
++
++    return v0
++
++    :alioth_stock_eis
+     .line 1
+     invoke-static {}, LOooO0O0/OooO0Oo/OooO00o/OooO00o;->o0OOOo0O()LOooO0O0/OooO0Oo/OooO00o/OooO00o;
+ 
+-- 
+2.39.2

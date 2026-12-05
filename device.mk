@@ -10,6 +10,9 @@ $(call inherit-product, vendor/xiaomi/alioth-miuicamera/alioth-miuicamera-vendor
 # Camera
 $(call soong_config_set_bool,camera,override_format_from_reserved,true)
 
+# Qualcomm gralloc module used by CamX for internal camera buffers
+PRODUCT_PACKAGES += gralloc.qcom
+
 # Public libraries
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/public.libraries-xiaomi.txt:$(TARGET_COPY_OUT_SYSTEM)/etc/public.libraries-xiaomi.txt
