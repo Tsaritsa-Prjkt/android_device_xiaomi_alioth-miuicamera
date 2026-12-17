@@ -40,4 +40,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     MiuiCameraAliothOverlay
 
+# Exclude built-in Aperture camera since MiuiCamera is included
+PRODUCT_NO_CAMERA := true
+
 

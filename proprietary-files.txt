@@ -1,6 +1,6 @@
 # Unpinned blobs from alioth_global-user 13 RKQ1.211001.001 V816.0.5.0.TKHMIXM release-keys
 
-product/priv-app/MiuiCamera/MiuiCamera.apk:system/priv-app/MiuiCamera/MiuiCamera.apk
+product/priv-app/MiuiCamera/MiuiCamera.apk:system/priv-app/MiuiCamera/MiuiCamera.apk;OVERRIDES=Aperture,Camera2
 system/lib64/libcamera_algoup_jni.xiaomi.so:system/lib64/libcamera_algoup_jni.xiaomi.so
 system/lib64/libcamera_mianode_jni.xiaomi.so:system/lib64/libcamera_mianode_jni.xiaomi.so
 system/lib64/libmicampostproc_client.so:system/lib64/libmicampostproc_client.so
