@@ -26,8 +26,14 @@ def lib_fixup_system_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'system' else None
 
 
+def lib_fixup_audiofoundation(lib: str, partition: str, *args, **kwargs):
+    # The system module keeps the libaudiofoundation.so SONAME and uses audio AIDL V6.
+    return f'{lib}_system' if partition == 'system_ext' else None
+
+
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
+    'libaudiofoundation': lib_fixup_audiofoundation,
     'vendor.xiaomi.hardware.campostproc@1.0': lib_fixup_system_suffix,
 }
 
